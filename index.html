@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Updater - Modernize Your Legacy Code</title>
+    <meta name="description"
+        content="Transform your old code with AI-powered updates. Enter your legacy code and desired features to get modernized, enhanced code instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🚀</span>
+                    AI Code Updater
+                </h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <p class="tagline">Transform legacy code into modern masterpieces</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Mode Selector -->
+            <section class="mode-section glass-card">
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="update">
+                        <span class="mode-icon">🔄</span>
+                        <span>Update Code</span>
+                    </button>
+                    <button class="mode-btn" data-mode="generate">
+                        <span class="mode-icon">✨</span>
+                        <span>Generate Code</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Feature Input Section (Update Mode) -->
+            <section id="updateModeSection" class="feature-section glass-card">
+                <div class="section-header">
+                    <h2>✨ What features do you want to add?</h2>
+                    <p class="section-description">Describe the new functionality or improvements you'd like to
+                        implement</p>
+                </div>
+                <textarea id="featuresInput" class="features-input"
+                    placeholder="Example: Add error handling, implement user authentication, add comments, convert to async/await, add TypeScript types, etc."
+                    rows="4"></textarea>
+            </section>
+
+            <!-- Generate Code Section (Generate Mode) - Hidden by default -->
+            <section id="generateModeSection" class="feature-section glass-card" style="display: none;">
+                <div class="section-header">
+                    <h2>✨ Describe the code you want to generate</h2>
+                    <p class="section-description">Tell the AI what you want to build and it will generate the code for
+                        you</p>
+                </div>
+                <div class="generate-inputs">
+                    <div class="input-group">
+                        <label for="languageSelect" class="input-label">Programming Language</label>
+                        <select id="languageSelect" class="language-select">
+                            <option value="Python">Python</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="TypeScript">TypeScript</option>
+                            <option value="Java">Java</option>
+                            <option value="C++">C++</option>
+                            <option value="C#">C#</option>
+                            <option value="Go">Go</option>
+                            <option value="Rust">Rust</option>
+                            <option value="PHP">PHP</option>
+                            <option value="Ruby">Ruby</option>
+                            <option value="Swift">Swift</option>
+                            <option value="Kotlin">Kotlin</option>
+                            <option value="HTML/CSS">HTML/CSS</option>
+                            <option value="SQL">SQL</option>
+                        </select>
+                    </div>
+                    <textarea id="promptInput" class="features-input"
+                        placeholder="Example: Create a function to validate email addresses, Build a REST API for user authentication, Create a responsive navbar component with dropdown menu, etc."
+                        rows="6"></textarea>
+                </div>
+            </section>
+
+            <!-- Code Editor Section -->
+            <section class="editor-section">
+                <div class="editor-grid">
+                    <!-- Original Code Panel (Only in Update Mode) -->
+                    <div id="originalCodePanel" class="editor-panel glass-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <span class="panel-icon">📝</span>
+                                Original Code
+                            </h3>
+                            <button class="btn-secondary btn-small" id="clearOldCode">Clear</button>
+                        </div>
+                        <textarea id="oldCodeInput" class="code-textarea"
+                            placeholder="Paste your old or legacy code here..." spellcheck="false"></textarea>
+                        <div class="panel-footer">
+                            <span class="char-count" id="oldCodeCount">0 characters</span>
+                        </div>
+                    </div>
+
+                    <!-- Updated Code Panel -->
+                    <div class="editor-panel glass-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <span class="panel-icon">✅</span>
+                                Updated Code
+                            </h3>
+                            <div class="panel-actions">
+                                <button class="btn-secondary btn-small" id="copyCode" disabled>
+                                    <span class="btn-icon">📋</span>
+                                    Copy
+                                </button>
+                                <button class="btn-secondary btn-small" id="downloadCode" disabled>
+                                    <span class="btn-icon">💾</span>
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                        <div id="updatedCodeOutput" class="code-output">
+                            <div class="placeholder-content">
+                                <div class="placeholder-icon">🤖</div>
+                                <h4>AI-Generated Code Will Appear Here</h4>
+                                <p>Enter your code and features, then click "Update Code with AI"</p>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <span class="char-count" id="updatedCodeCount">0 characters</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Button -->
+            <section class="action-section">
+                <button id="updateCodeBtn" class="btn-primary">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">Update Code with AI</span>
+                    <span class="btn-loader"></span>
+                </button>
+                <p class="action-hint">Powered by Gemini</p>
+            </section>
+
+            <!-- Diff Viewer Section (Hidden by default) -->
+            <section id="diffSection" class="diff-section glass-card" style="display: none;">
+                <div class="section-header">
+                    <h2>📊 Code Changes</h2>
+                    <p class="section-description">Review what was modified</p>
+                </div>
+                <div id="diffOutput" class="diff-output"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built with ❤️ using Gemini</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
