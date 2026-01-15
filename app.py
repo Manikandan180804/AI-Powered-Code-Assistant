@@ -11,7 +11,8 @@ load_dotenv()
 
 # Initialize Flask app
 app = Flask(__name__)
-CORS(app)
+# Configure CORS to allow requests from any origin (for production deployment)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # Configure Gemini API
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
